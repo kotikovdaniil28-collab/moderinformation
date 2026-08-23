@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!-- skill:chrome -->
+<style>
+/* Credit line — bottom-right */
+.design-ui-credit {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  font: 11px/1 system-ui, sans-serif;
+  color: rgba(128,128,128,0.5);
+  pointer-events: none;
+  z-index: 2147483647;
+  transition: opacity 0.4s ease;
+  user-select: none;
+  letter-spacing: 0.02em;
+}
+
+/* Hide chrome on touch devices */
+@media (hover: none) {
+  .design-ui-credit { display: none; }
+}
+
+/* Print fixes */
+@media print {
+  * {
+    transition: none !important;
+    animation: none !important;
+    box-shadow: none !important;
+  }
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .design-ui-credit { display: none !important; }
+}
+
+</style>
+<script>
+(function () {
+    // Design-ui pages are single compositions, so the whole body is editable.
+    function markEditable() {
+        document.body.classList.add('artifact-editable');
+    }
+
+    // Credit badge with idle-fade. Hover devices only.
+    function initChromeUI() {
+        if (!matchMedia('(hover: hover)').matches) return;
+
+        var credit = document.createElement('div');
+        credit.className = 'design-ui-credit';
+        credit.setAttribute('aria-hidden', 'true');
+        credit.innerHTML = '\u{1F49C} by ClickUp Brain';
+        document.body.appendChild(credit);
+
+        var timer = null;
+        var fade = function (out) { credit.style.opacity = out ? '0' : ''; };
+        fade(true);
+        var show = function () {
+            fade(false);
+            clearTimeout(timer);
+            timer = setTimeout(function () { fade(true); }, 3000);
+        };
+        document.addEventListener('mousemove', show);
+        show();
+    }
+
+    function init() {
+        markEditable();
+        initChromeUI();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+
+</script>
+<!-- /skill:chrome -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Регламент проекта · Справочник правил и наказаний</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:oklch(97.6% 0.008 80);
+  --paper-2:oklch(95% 0.012 78);
+  --paper-3:oklch(92.5% 0.014 76);
+  --ink:oklch(21% 0.014 55);
+  --ink-2:oklch(39% 0.013 58);
+  --ink-3:oklch(55% 0.011 62);
+  --line:oklch(88.5% 0.012 75);
+  --line-2:oklch(81% 0.015 72);
+  --accent:oklch(51% 0.17 32);
+  --accent-soft:oklch(93% 0.035 40);
+  --accent-deep:oklch(37% 0.13 27);
+  --olive:oklch(47% 0.08 132);
+  --dark:oklch(21.5% 0.018 58);
+  --dark-2:oklch(27% 0.02 58);
+  --screen:oklch(26.5% 0.014 282);
+  --screen-2:oklch(31% 0.016 282);
+  --screen-tx:oklch(88% 0.008 282);
+
+  --l1:oklch(70% 0.08 84);
+  --l2:oklch(65% 0.13 66);
+  --l3:oklch(60% 0.15 45);
+  --l4:oklch(51% 0.17 30);
+  --l5:oklch(39% 0.14 20);
+  --l6:oklch(29% 0.10 14);
+  --l7:oklch(23% 0.05 300);
+
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s6:24px; --s8:32px; --s12:48px; --s16:64px; --s24:96px;
+  --exp:cubic-bezier(0.16,1,0.3,1);
+  --quart:cubic-bezier(0.25,1,0.5,1);
+  --sans:"Golos Text",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --serif:"Playfair Display",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:1.0625rem;line-height:1.62;
+  font-optical-sizing:auto;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{text-wrap:balance;line-height:1.1}
+p{text-wrap:pretty}
+a{color:inherit}
+::selection{background:var(--accent-soft);color:var(--accent-deep)}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--s6)}
+.eyebrow{
+  font-family:var(--mono);font-size:.6875rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.12em;color:var(--accent);
+}
+
+/* ---------- scroll progress ---------- */
+#prog{
+  position:fixed;top:0;left:0;height:2px;width:100%;z-index:60;
+  background:var(--accent);transform:scaleX(0);transform-origin:0 50%;
+  transition:transform .12s linear;
+}
+
+/* ---------- masthead ---------- */
+header.mast{
+  padding:var(--s16) 0 var(--s12);
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(120% 90% at 92% -10%, oklch(93% 0.04 42) 0%, transparent 58%),
+    var(--paper);
+}
+.mast__grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s12);align-items:end}
+.mast h1{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(2.6rem,7.2vw,5.4rem);letter-spacing:-.025em;
+  margin:var(--s4) 0 var(--s6);
+}
+.mast h1 em{font-style:italic;font-weight:500;color:var(--accent)}
+.mast__lead{max-width:62ch;font-size:1.1875rem;color:var(--ink-2)}
+.mast__meta{
+  display:flex;flex-wrap:wrap;gap:0 var(--s6);margin-top:var(--s8);
+  font-family:var(--mono);font-size:.75rem;letter-spacing:.04em;
+  color:var(--ink-3);text-transform:uppercase;
+}
+.mast__meta b{color:var(--ink);font-weight:600}
+.stamp{
+  font-family:var(--mono);font-size:.6875rem;line-height:1.5;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--accent-deep);text-align:right;
+  border:1px solid oklch(74% 0.09 38);border-radius:2px;
+  padding:var(--s3) var(--s4);transform:rotate(-1.4deg);
+  background:oklch(96% 0.02 40);white-space:nowrap;
+}
+.stamp span{display:block;color:var(--ink-3);letter-spacing:.04em}
+
+/* ---------- toolbar ---------- */
+.bar{
+  position:sticky;top:0;z-index:50;background:oklch(97.6% 0.008 80 / .93);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  transition:border-color .25s var(--quart),box-shadow .25s var(--quart);
+}
+.bar.stuck{border-color:var(--line-2);box-shadow:0 1px 0 var(--line),0 8px 24px -18px oklch(21% 0.014 55 / .5)}
+.bar__in{display:flex;align-items:center;gap:var(--s4);padding:var(--s3) var(--s6);max-width:1180px;margin:0 auto}
+.pills{display:flex;gap:var(--s1);overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.pills::-webkit-scrollbar{display:none}
+.pill{
+  flex:0 0 auto;border:0;background:none;cursor:pointer;font-family:var(--sans);
+  font-size:.8125rem;font-weight:500;color:var(--ink-3);
+  padding:var(--s2) var(--s3);border-radius:999px;white-space:nowrap;
+  transition:color .18s var(--quart),background-color .18s var(--quart);
+}
+.pill sup{font-family:var(--mono);font-size:.625rem;opacity:.7;margin-left:3px}
+.pill:hover{color:var(--ink);background:var(--paper-2)}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.search{position:relative;flex:0 0 auto}
+.search input{
+  font-family:var(--sans);font-size:.875rem;color:var(--ink);
+  background:var(--paper);border:1px solid var(--line-2);border-radius:2px;
+  padding:7px 30px 7px 10px;width:15rem;transition:border-color .2s var(--quart),width .3s var(--exp);
+}
+.search input::placeholder{color:var(--ink-3)}
+.search input:focus{outline:none;border-color:var(--accent);width:17rem}
+.search kbd{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  font-family:var(--mono);font-size:.625rem;color:var(--ink-3);pointer-events:none;
+}
+.search input:focus + kbd{opacity:0}
+.tgl{
+  border:1px solid var(--line-2);background:none;cursor:pointer;border-radius:2px;
+  font-family:var(--mono);font-size:.6875rem;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--ink-2);padding:8px 10px;white-space:nowrap;
+  transition:color .18s var(--quart),border-color .18s var(--quart),background-color .18s var(--quart);
+}
+.tgl:hover{color:var(--ink);border-color:var(--ink-3)}
+.tgl[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tgl:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- penalty ladder (dark band) ---------- */
+.ladder{background:var(--dark);color:oklch(93% 0.01 70);padding:var(--s16) 0 var(--s12);margin-top:var(--s12)}
+.ladder h2{font-family:var(--serif);font-size:clamp(1.75rem,3.6vw,2.6rem);font-weight:500;letter-spacing:-.02em;margin:var(--s3) 0 var(--s4)}
+.ladder .eyebrow{color:oklch(72% 0.13 46)}
+.ladder__lead{max-width:64ch;color:oklch(76% 0.012 70);font-size:1.0625rem;font-weight:400}
+.steps{margin-top:var(--s12);display:grid;grid-template-columns:repeat(7,1fr);gap:0}
+.step{padding:0 var(--s4) 0 0;position:relative;padding-top:var(--s6)}
+.step::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:oklch(38% 0.02 60)}
+.step::after{content:"";position:absolute;top:-3px;left:0;width:7px;height:7px;border-radius:50%;background:var(--sc)}
+.step__n{font-family:var(--mono);font-size:.625rem;letter-spacing:.1em;color:oklch(62% 0.014 70)}
+.step__t{font-size:.9375rem;font-weight:600;margin:var(--s2) 0 var(--s2);color:oklch(96% 0.01 70);line-height:1.25}
+.step__d{font-size:.8125rem;line-height:1.55;color:oklch(70% 0.012 70)}
+@media(max-width:1000px){
+  .steps{grid-template-columns:repeat(2,1fr);gap:var(--s6) var(--s6)}
+}
+@media(max-width:600px){.steps{grid-template-columns:1fr}}
+
+/* ---------- sections ---------- */
+.sec{padding-top:var(--s16)}
+.sec__head{display:flex;align-items:baseline;gap:var(--s4);padding-bottom:var(--s4);border-bottom:2px solid var(--ink)}
+.sec__n{font-family:var(--serif);font-size:clamp(2rem,5vw,3.25rem);line-height:.9;color:var(--accent);letter-spacing:-.03em}
+.sec__t{font-family:var(--serif);font-size:clamp(1.375rem,3vw,2rem);font-weight:500;letter-spacing:-.02em;flex:1}
+.sec__c{font-family:var(--mono);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+
+/* ---------- rule ---------- */
+.rule{
+  display:grid;grid-template-columns:6.5rem minmax(0,1fr);
+  border-bottom:1px solid var(--line);
+  opacity:0;transform:translateY(14px);
+  transition:opacity .6s var(--exp),transform .6s var(--exp);
+}
+.rule.in{opacity:1;transform:none}
+.rule:last-child{border-bottom:0}
+.rule__id{
+  padding:var(--s8) var(--s4) var(--s8) 0;border-right:1px solid var(--line);
+}
+.rule__idb{
+  font-family:var(--mono);font-size:1.375rem;font-weight:600;letter-spacing:-.03em;
+  color:var(--ink);background:none;border:0;padding:0;cursor:pointer;
+  font-variant-numeric:tabular-nums;transition:color .16s var(--quart);
+  display:block;text-align:left;
+}
+.rule__idb:hover{color:var(--accent)}
+.rule__idb:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.rule__idb small{display:block;font-size:.5625rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:400;margin-top:2px;opacity:0;transition:opacity .2s var(--quart)}
+.rule__id:hover .rule__idb small,.rule__idb:focus-visible small{opacity:1}
+.rule__body{padding:var(--s8) 0 var(--s12) var(--s6)}
+.rule__t{
+  font-size:1.3125rem;font-weight:500;line-height:1.38;letter-spacing:-.012em;
+  max-width:64ch;
+}
+.pens{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+.pen{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.04em;
+  text-transform:uppercase;padding:4px 9px 4px 7px;border-radius:2px;
+  background:var(--paper-2);color:var(--ink-2);border:1px solid var(--line);
+  transition:transform .2s var(--quart),background-color .2s var(--quart);
+}
+.pen:hover{transform:translateY(-1px);background:var(--paper-3)}
+.pen i{width:6px;height:6px;border-radius:50%;background:var(--pc);flex:0 0 auto}
+.detail{
+  margin-top:var(--s6);display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,20.5rem);gap:var(--s8);align-items:start;
+}
+body.compact .detail{display:none}
+.dt h4,.ev h4{
+  font-family:var(--mono);font-size:.625rem;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3);margin-bottom:var(--s2);
+}
+.dt p{font-size:.9375rem;color:var(--ink-2);max-width:68ch}
+.note{
+  margin-top:var(--s4);padding:var(--s3) var(--s4);background:var(--accent-soft);
+  border-radius:2px;font-size:.875rem;color:var(--accent-deep);max-width:68ch;
+}
+.note b{font-weight:600}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:var(--s4) var(--s6);margin-top:var(--s6)}
+.lists h5{
+  font-family:var(--mono);font-size:.625rem;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:var(--s2);
+}
+.lists .bad h5{color:var(--accent)}
+.lists .good h5{color:var(--olive)}
+.lists ul{list-style:none;display:grid;gap:var(--s2)}
+.lists li{font-size:.875rem;color:var(--ink-2);padding-left:1.25rem;position:relative;line-height:1.5}
+.lists li::before{position:absolute;left:0;top:0;font-family:var(--mono);font-size:.8125rem}
+.lists .bad li::before{content:"×";color:var(--accent);font-weight:600}
+.lists .good li::before{content:"✓";color:var(--olive)}
+.extra{margin-top:var(--s4);font-size:.9375rem;font-weight:600;color:var(--ink)}
+
+/* ---------- evidence ---------- */
+.ev{display:grid;gap:var(--s3)}
+.screen{
+  background:var(--screen);border-radius:6px;padding:var(--s4);
+  color:var(--screen-tx);font-size:.8125rem;line-height:1.65;letter-spacing:.01em;
+  box-shadow:0 12px 30px -22px oklch(21% 0.02 282 / .9);overflow:hidden;
+}
+.screen__ch{
+  font-family:var(--mono);font-size:.625rem;letter-spacing:.08em;color:oklch(62% 0.012 282);
+  padding-bottom:var(--s3);margin-bottom:var(--s3);border-bottom:1px solid oklch(33% 0.014 282);
+}
+.msg{display:grid;grid-template-columns:26px minmax(0,1fr);gap:9px;padding:5px 0}
+.msg.in-view .msg__b{animation:slide .5s var(--exp) both;animation-delay:calc(var(--i,0) * 60ms)}
+@keyframes slide{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  font-size:.6875rem;font-weight:700;color:oklch(97% 0.01 70);margin-top:2px;
+  background:linear-gradient(145deg,oklch(58% 0.13 var(--h)) 0%,oklch(40% 0.1 var(--h)) 100%);}
+.msg__h{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.msg__a{font-size:.8125rem;font-weight:600;color:oklch(72% 0.11 var(--h,250))}
+.msg__t{font-family:var(--mono);font-size:.5625rem;color:oklch(58% 0.012 282)}
+.msg__x{overflow-wrap:anywhere}
+.mention{background:oklch(42% 0.09 275);color:oklch(88% 0.06 275);border-radius:3px;padding:0 3px}
+.file{
+  display:flex;align-items:center;gap:8px;margin-top:5px;padding:8px 10px;
+  background:var(--screen-2);border-radius:4px;font-family:var(--mono);font-size:.625rem;
+  color:oklch(72% 0.10 250);overflow-wrap:anywhere;
+}
+.file::before{content:"";width:12px;height:15px;flex:0 0 auto;border:1px solid oklch(60% 0.08 250);border-radius:1px}
+.tile{
+  margin-top:6px;height:72px;border-radius:4px;background:
+    repeating-linear-gradient(135deg,var(--screen-2) 0 8px,oklch(29% 0.014 282) 8px 16px);
+  display:grid;place-items:center;font-family:var(--mono);font-size:.5625rem;
+  letter-spacing:.08em;text-transform:uppercase;color:oklch(64% 0.012 282);
+}
+.redact{
+  border:1px dashed var(--line-2);border-radius:6px;padding:var(--s4);
+  background:repeating-linear-gradient(135deg,var(--paper) 0 6px,var(--paper-2) 6px 12px);
+}
+.redact b{display:block;font-family:var(--mono);font-size:.5625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
+.redact span{font-size:.8125rem;color:var(--ink-2)}
+.chan{background:var(--screen);border-radius:6px;padding:var(--s4);color:var(--screen-tx)}
+.chan__p{font-family:var(--mono);font-size:.625rem;letter-spacing:.06em;color:oklch(60% 0.012 282);margin-bottom:9px}
+.chan__n{display:flex;align-items:center;gap:8px;font-size:.875rem;font-weight:500}
+.chan__n::before{content:"◗";color:oklch(65% 0.09 250);font-size:.75rem}
+.profs{display:flex;gap:var(--s3);flex-wrap:wrap}
+.prof{
+  flex:1 1 130px;background:var(--screen);border-radius:6px;overflow:hidden;
+  box-shadow:0 12px 30px -22px oklch(21% 0.02 282 / .9);
+}
+.prof__banner{height:34px;background:linear-gradient(120deg,oklch(46% 0.11 var(--h)) 0%,oklch(30% 0.07 var(--h)) 100%)}
+.prof__b{padding:0 10px 12px;margin-top:-14px}
+.prof__av{width:30px;height:30px;border-radius:50%;border:2px solid var(--screen);
+  background:linear-gradient(145deg,oklch(60% 0.12 var(--h)),oklch(38% 0.09 var(--h)))}
+.prof__n{margin-top:6px;font-size:.8125rem;font-weight:600;color:oklch(94% 0.008 282);overflow-wrap:anywhere}
+.prof__s{font-family:var(--mono);font-size:.5625rem;color:oklch(58% 0.012 282);letter-spacing:.04em}
+.evcap{font-size:.75rem;color:var(--ink-3);font-style:italic}
+
+/* ---------- empty ---------- */
+#empty{display:none;padding:var(--s24) 0;text-align:center}
+#empty.on{display:block}
+#empty p{font-family:var(--serif);font-size:1.5rem;color:var(--ink-2)}
+#empty span{display:block;margin-top:var(--s3);font-size:.875rem;color:var(--ink-3)}
+
+/* ---------- toast ---------- */
+#toast{
+  position:fixed;bottom:var(--s6);left:50%;z-index:70;
+  background:var(--ink);color:var(--paper);border-radius:3px;
+  font-family:var(--mono);font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;
+  padding:10px 14px;opacity:0;transform:translate(-50%,10px);pointer-events:none;
+  transition:opacity .3s var(--exp),transform .3s var(--exp);
+}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+footer{border-top:1px solid var(--line);margin-top:var(--s24);padding:var(--s12) 0 var(--s16)}
+footer .fg{display:flex;justify-content:space-between;gap:var(--s8);flex-wrap:wrap;align-items:end}
+footer p{font-size:.875rem;color:var(--ink-3);max-width:56ch}
+footer .top{font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:3px}
+footer .top:hover{color:var(--accent);border-color:var(--accent)}
+
+@media(max-width:980px){
+  .detail{grid-template-columns:1fr;gap:var(--s6)}
+  .ev{max-width:26rem}
+}
+@media(max-width:760px){
+  .wrap{padding:0 var(--s4)}
+  .mast{padding:var(--s12) 0 var(--s8)}
+  .mast__grid{grid-template-columns:1fr;gap:var(--s6);align-items:start}
+  .stamp{transform:none;text-align:left;justify-self:start}
+  .rule{grid-template-columns:1fr}
+  .rule__id{border-right:0;padding:var(--s6) 0 0}
+  .rule__idb{font-size:1.125rem}
+  .rule__body{padding:var(--s2) 0 var(--s8)}
+  .rule__t{font-size:1.125rem}
+  .bar__in{flex-wrap:wrap;padding:var(--s2) var(--s4)}
+  .search{order:-1;flex:1}
+  .search input,.search input:focus{width:100%}
+  html{scroll-padding-top:132px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rule{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<header class="mast">
+  <div class="wrap mast__grid">
+    <div>
+      <p class="eyebrow">Discord · внутренний документ модерации</p>
+      <h1>Регламент<br><em>правил и наказаний</em></h1>
+      <p class="mast__lead">Полный свод пунктов с разъяснениями, границами применения и мерой наказания. Примеры пересобраны из логов сервера: без размытых скриншотов, только читаемые фрагменты переписки.</p>
+      <div class="mast__meta">
+        <span><b>4</b> раздела</span>
+        <span><b>33</b> пункта</span>
+        <span><b id="mExamples">0</b> примеров</span>
+        <span>ред. <b>23.08.2026</b></span>
+      </div>
+    </div>
+    <div class="stamp">для модераторов<span>ver. 1.0 / актуально</span></div>
+  </div>
+</header>
+
+<nav class="bar" id="bar">
+  <div class="bar__in">
+    <div class="pills" id="pills"></div>
+    <div class="search">
+      <input id="q" type="search" placeholder="Поиск по пунктам" aria-label="Поиск по пунктам" autocomplete="off">
+      <kbd>/</kbd>
+    </div>
+    <button class="tgl" id="compact" aria-pressed="false">Кратко</button>
+  </div>
+</nav>
+
+<section class="ladder">
+  <div class="wrap">
+    <p class="eyebrow">Шкала мер</p>
+    <h2>От устного замечания до обнуления</h2>
+    <p class="ladder__lead">Наказание выбирается по регламенту пункта и тяжести ситуации. Накопление мелких мер само становится нарушением: пункт 2.20.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<main class="wrap" id="main"></main>
+<div class="wrap" id="empty"><p>Ничего не нашлось</p><span>Попробуйте номер пункта, например 2.13, или слово из текста правила</span></div>
+
+<footer>
+  <div class="wrap fg">
+    <p>Справочник по правилам Discord серверов проекта. Примеры воспроизведены по логам модерации; ники участников оставлены как в источнике, персональные данные и возрастной контент скрыты.</p>
+    <a class="top" href="#top">Наверх ↑</a>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+const PEN = {
+  verbal:{n:'Устное предупреждение',c:'var(--l1)'},
+  warn:{n:'Предупреждение',c:'var(--l2)'},
+  mute:{n:'Мут 90 минут',c:'var(--l3)'},
+  ban:{n:'Бан 7-15 дней',c:'var(--l4)'},
+  perm:{n:'Перманентная блокировка',c:'var(--l5)'},
+  global:{n:'Глобальная блокировка',c:'var(--l6)'},
+  wipe:{n:'Обнуление',c:'var(--l7)'},
+  rooms:{n:'Бан приватных комнат 3-7 дней',c:'var(--l4)'}
+};
+const STEPS = [
+  ['verbal','Фиксируется модератором на месте, без записи в наказания.'],
+  ['warn','Строгая мера. Три штуки за 7 дней уже дают бан по п. 2.20.'],
+  ['mute','Блокировка чатов. Более пяти за 7 дней дают бан по п. 2.20.'],
+  ['ban','Временная блокировка сервера. Срок по тяжести ситуации.'],
+  ['perm','Бессрочно. Обход блокировки отдельно наказуем по п. 2.12.'],
+  ['global','Действует на всех ресурсах проекта, а не на одном сервере.'],
+  ['wipe','Сброс виртуальных ценностей. Идёт вместе с блокировкой.']
+];
+const SECS = [
+  {id:'general',n:'§ 2',t:'Общие правила'},
+  {id:'text',n:'§ 3',t:'Правила текстовых каналов'},
+  {id:'voice',n:'§ 4',t:'Правила голосовых каналов'},
+  {id:'acc',n:'§ 5',t:'Правила учётных записей'}
+];
+
+const R = [
+{s:'general',n:'2.1',t:'Запрещено неадекватное поведение в любой форме, завуалированные и саркастичные сообщения и действия, созданные в целях оскорбления пользователя или для провокации и дальнейшего розжига конфликта.',
+ pen:['verbal','warn','mute','ban'],
+ lists:[{k:'bad',h:'Считается нарушением',i:['Человек оскорбил другого','Чересчур неадекватные высказывания','Провокации пользователей на развитие конфликта']},
+        {k:'good',h:'Не считается нарушением',i:['Человек оскорбил сам себя','Сообщения не вызывают конфликт и никого не оскорбляют']}],
+ extra:'Нарушением является даже шутка.',
+ ev:[{t:'chat',ch:'# общение',m:[{a:'Пользователь',h:8,tm:'9:35',x:'Блять иди в пизду не мешай я пишу'}]}]},
+
+{s:'general',n:'2.2',t:'Запрещён трансфер валюты между серверами проекта.',
+ pen:['perm','wipe'],
+ ex:'Человек предлагает обменять Discord коины между серверами: отдаёт на одном, а получает на другом.',
+ ev:[{t:'chat',m:[{a:'VenomS02',h:250,tm:'23:53',x:'Не хочешь обменять коины с сервера на сервер?'}]}]},
+
+{s:'general',n:'2.3',t:'Запрещена реклама любого направления за исключением официальных ресурсов проекта.',
+ note:'Реклама других игровых проектов и вещей, связанных с реальными средствами, наказывается глобальной блокировкой.',
+ pen:['mute','ban','perm','global'],
+ ex:'Нарушением считается любое сообщение рекламного характера, кроме рекламы, связанной с нашим проектом (семьи, должности и так далее). Если человек рекламирует ресурсы, которые вредят проекту, либо рекламирует другие проекты, отправляйте форму на глобальную блокировку: за это наказываем по максимуму.',
+ ev:[{t:'chat',m:[{a:'Пользователь',h:20,tm:'15:10',x:'https://youtube.com/shorts/oOtIw1k...',file:'вложение: видео'},{a:'Пользователь',h:20,tm:'15:11',x:'Подпишись пж, накину тебе быстро 10 рублей в файле'}]}]},
+
+{s:'general',n:'2.4',t:'Запрещено размещение и показ любого возрастного контента, который несёт в себе интимный или насильственный характер, а также фотографии, содержащие «шок контент».',
+ pen:['mute','ban','perm'],
+ lists:[{k:'bad',h:'Есть нарушение',i:['Показ 18+ (присутствуют половые органы)','Показ неприятного контента: мужчины целуются, блевотина и подобное, то есть то, что вызывает неприязнь']},
+        {k:'good',h:'Нет нарушения',i:['Допустимая эротика: показ тела без органов, эстетика тела','Контент, который не вызывает неприязнь у человека']}],
+ ev:[{t:'redact',h:'Пример скрыт',x:'Изображение возрастного характера, отправленное в общий чат.'}]},
+
+{s:'general',n:'2.5',t:'Запрещено распространение любой персональной информации пользователей без его согласия.',
+ pen:['ban','perm'],
+ ex:'Персональная информация: то, что другой пользователь узнать не может. Если человек слил фото в Discord, а в профиле жертвы во ВК и Discord ничего нет, это нарушение. Если такая информация уже была выложена в профиле или у родственников, нарушения нет. Слитая переписка также является персональной информацией. Наказываем, если человек подаёт жалобу либо говорит, что не разрешал скидывать «это».',
+ ev:[{t:'redact',h:'Пример скрыт',x:'Слитое личное фото пользователя и фрагмент личной переписки.'}]},
+
+{s:'general',n:'2.6',t:'Запрещены любые попытки обмана пользователя или введения его в заблуждение и замешательство.',
+ pen:['mute','ban','perm'],
+ ex:'Нарушение, если человек обманывает других пользователей или клевещет на другого и тот сможет доказать обратное. Исключение: рофлы по типу «Я с 101 сервера». Наказываем и тогда, когда человек упорно не доказывает свои слова, а позже доказывается обратное.',
+ ev:[{t:'redact',h:'Пример скрыт',x:'Переписка с обманом пользователя, ники и содержание закрыты модерацией.'}]},
+
+{s:'general',n:'2.7',t:'Запрещены абсолютно любые споры на тему политики и религии.',
+ pen:['verbal','mute','ban'],
+ ex:'Обсуждение политики, войны, действий политиков наказывается, так же и с религией. Единственное, что не наказывается: сообщения по типу «В России ютуб заблокировали» и подобные, которые не несут в себе характера спора.',
+ ev:[{t:'chat',m:[{a:'ZOV',h:15,tm:'0:27',x:'В каком месте, ты больше смотри ситуацию в мире'},{a:'ZOV',h:15,tm:'0:28',x:'От Украины скоро никуя не останется'}]}]},
+
+{s:'general',n:'2.8',t:'Запрещены прямые или косвенные обсуждения продажи, передачи или обмена чего-либо за реальные денежные средства.',
+ pen:['ban','perm','global'],
+ ex:'Нарушение, если человек продаёт что-то из реальной жизни либо продукт из игры за реальную валюту. Исключение: продажа виртуальных ценностей за виртуальную валюту.',
+ ev:[{t:'chat',m:[{a:'Пользователь',h:340,tm:'15:06',x:'ПРОДАМ АККАУНТ в клаш оф кленс 10 руб тк!! Сама тк 1!!'}]}]},
+
+{s:'general',n:'2.9',t:'Запрещено пользоваться уязвимостями правил, недоработками или багами систем и плагинов, дающими преимущества перед другими пользователями.',
+ note:'Игрок объясняет свою невиновность тем, что какой-либо пункт правил недостаточно расписан, но вина очевидна.',
+ pen:['ban','perm','global','wipe'],
+ ex:'Использование недоработок Discord себе в пользу: к примеру, у человека осталась роль должности и он сидит в чатах, по факту недоступных ему. Также наказывается тот, кто ищет лазейку в правиле, чтобы избежать наказания, и начинает доказывать, что правила расписаны не полностью.',
+ ev:[{t:'chat',m:[{a:'ZOV',h:15,tm:'0:10',x:'Че'},{a:'ZOV',h:15,tm:'0:11',x:'Россию можно поддерживать а вот остальные страны уже нет'},{a:'ZOV',h:15,tm:'0:12',x:'Это ваши же правила, ты правила лучше читай'},{a:'Модератор',h:150,tm:'0:13',x:'Выдаю вам блокировку на 14 дней по пункту 5.2'}]}]},
+
+{s:'general',n:'2.10',t:'Запрещено вымогательство и попрошайничество при общении в Discord серверах проекта во всех возможных проявлениях.',
+ pen:['verbal','warn','mute'],
+ ex:'Шуточное «Купи мне нитро» не считается за нарушение. Но если человек многократно пишет человеку или группе людей с просьбой что-то сделать и что-то ему дать, это уже нарушение.',
+ ev:[{t:'chat',m:[{a:'Alex_Next',h:200,tm:'12:43',x:'дайте 2к срочно очень прям сейчас'}]}]},
+
+{s:'general',n:'2.11',t:'Запрещены любые деструктивные действия по отношению к проекту: неконструктивная критика, призывы покинуть проект, попытки нарушить его развитие или любые другие действия, которые несут негативное влияние.',
+ pen:['ban','perm','global'],
+ ex:'Любые негативные действия по отношению к ресурсам, пользователям и проекту в целом. Примером может послужить агитация ухода с проекта, слив чата и подобные действия.',
+ ev:[{t:'redact',h:'Пример скрыт',x:'Сообщения с агитацией ухода с проекта и ссылкой на сторонний сервер.'}]},
+
+{s:'general',n:'2.12',t:'Запрещено любым способом обходить выданные наказания и наказания, находящиеся на рассмотрении.',
+ pen:['perm'],
+ ex:'Запрещено создавать аккаунты в обход наказаний, чтобы принизить наказание либо вовсе обойти блокировку мута или бана и продолжать общаться и нарушать.'},
+
+{s:'general',n:'2.13',t:'Запрещены прямые или косвенные упоминания либо оскорбления родных пользователя.',
+ pen:['mute','ban'],
+ ex:'«MQ» либо другие упоминания родни наказываются исключительно по регламенту: сначала мут, потом бан. Но если идёт прямое оскорбление, можно смело сразу банить человека.',
+ ev:[{t:'chat',m:[{a:'absolut x #sadonepokatov',h:290,tm:'15:59',x:'у тя мать реально чтоли шбюжка или как я не могу почнть'}]}]},
+
+{s:'general',n:'2.14',t:'Запрещено распространение сторонних файлов в любом формате.',
+ pen:['ban','perm','global'],
+ ex:'Запрещена отправка любых файлов и документов в любом формате, будь то PDF, Excel или батник: они могут содержать в себе вредоносное ПО. Исключение: изображения и гифки, которые отображаются в чате и которые не нужно скачивать.',
+ ev:[{t:'chat',m:[{a:'VenomS02',h:250,tm:'0:45',file:'A61A759A-C216-4026-BC8A-1FFC1F29B01B.exe'}]}]},
+
+{s:'general',n:'2.15',t:'Запрещена любая пропаганда наркотиков, терроризма и других вещей, нарушающих законы.',
+ pen:['perm','global'],
+ ex:'Пропагандой считается агитация или показ действий, указанных в пункте правил.',
+ ev:[{t:'chat',m:[{a:'animelove',h:330,tm:'16:55',men:'@ASP/СВД ALIME_STALKER',x:'[666] надоел дома сидеть выходи на улицу траву куритт'}]}]},
+
+{s:'general',n:'2.16',t:'Запрещены любые формы расизма, сексизма, нацизма, пропагандирование запрещённых движений и дискриминация пользователей по различным признакам.',
+ pen:['verbal','warn','mute','ban'],
+ ex:'Любые формы дискриминации определённых слоёв общества, наций, групп людей, а также дискриминация по гендеру.',
+ ev:[{t:'chat',m:[{a:'Пользователь',h:60,tm:'18:20',x:'А ты вааще что Чёрная?...'}]},{t:'cap',x:'Речь шла про конкретного человека.'}]},
+
+{s:'general',n:'2.17',t:'Запрещены любые попытки помехи в работе модерации или администрации проекта.',
+ pen:['verbal','warn','mute'],
+ ex:'Правило пока не используется: ни в коем случае его не применяем до нахождения корректного применения.'},
+
+{s:'general',n:'2.18',t:'Запрещена провокация или побуждение пользователей к нарушению любых действующих правил проекта.',
+ pen:['mute','ban'],
+ ex:'Подстрекание пользователей на нарушения, в плане таких сообщений: «Тебе слабо обозвать меня 4 раза в чате?», «Пошли ДМить» и так далее.',
+ ev:[{t:'chat',m:[{a:'VenomS02',h:250,tm:'15:59',x:'Пошли на лямбе ебпшить, либо бомжей на остановке дубасить?'}]}]},
+
+{s:'general',n:'2.19',t:'Запрещены прямые или косвенные угрозы в адрес пользователей.',
+ pen:['mute','ban'],
+ ex:'Разрешаются угрозы по отношению к игре, но никак угрозы, которые имеют отношение к реальной жизни и заставляют человека бояться.',
+ ev:[{t:'redact',h:'Пример скрыт',x:'Длинное сообщение с угрозами реальной жизни в адрес конкретного пользователя.'}]},
+
+{s:'general',n:'2.20',t:'Запрещено многократное нарушение правил Discord сервера.',
+ note:'Более пяти блокировок чатов либо трёх строгих предупреждений, полученных за прошедшие 7 дней.',
+ pen:['ban','perm'],
+ ex:'Человек наказывается только в этих случаях: более пяти блокировок чатов либо три строгих предупреждения, которые были получены за прошедшие 7 дней.'},
+
+{s:'general',n:'2.21',t:'Запрещено создание приватных комнат с названием, нарушающим правила Discord серверов и проекта.',
+ pen:['rooms'],
+ ex:'Человек наказывается, если название нарушает правила, кроме пунктов из разделов «Правила текстовых каналов» и «Правила голосовых каналов». То есть если название несёт негативный, оскорбительный или провокационный характер по отношению к пользователю, проекту и его ресурсам.',
+ ev:[{t:'chan',p:'✦ создать-комнату',n:'Кира Иванова Лох'}]},
+
+{s:'text',n:'3.1',t:'Запрещено флудить, спамить и писать не по теме в каналах, которые имеют определённое назначение.',
+ pen:['verbal','warn','mute'],
+ lists:[{k:'bad',h:'Флуд',i:['Отправление большого количества сообщений с одинаковым или однотипным текстом']},
+        {k:'bad',h:'Спам',i:['Отправление большого количества сообщений, которые не имеют никакого веса и смысла']}],
+ ev:[{t:'chat',ch:'# общение · медленный режим включён',m:[{a:'Mihail_Dimonovij',h:0,tm:'16:09',x:'апт'},{a:'Mihail_Dimonovij',h:0,tm:'16:09',x:'ррпаррррарраррпаррррхахахахахах ахахахахах'},{a:'alex unwersexx',h:320,tm:'16:49',x:'хахахахах'},{a:'Mihail_Dimonovij',h:0,tm:'16:10',x:'пхпхпхпхпхпхпхпхпхпхпхпхпхпх'}]}]},
+
+{s:'text',n:'3.2',t:'Запрещено упоминать пользователей в текстовых каналах общения без сопровождающего сообщения, просто упоминая человека в чате.',
+ pen:['verbal','warn','mute'],
+ lists:[{k:'bad',h:'Является нарушением',i:['Человека тегнули без текста или с символами, не несущими никакого смысла']},
+        {k:'good',h:'Не является нарушением',i:['Тег человека с ответом на сообщение, имеющее смысл','Тег человека с сообщением до либо после']}],
+ ev:[{t:'chat',m:[{a:'Сиплый',h:250,tm:'6:12',men:'@:)[А/П] Enzo_Firrari'},{a:'! Jessica Beezy',h:250,tm:'7:53',men:'@Сиплый',x:'выдаю устное предупреждение по пункту 3.2'}]}]},
+
+{s:'text',n:'3.3',t:'Запрещено чрезмерное использование верхнего регистра (CapsLock) при написании любого сообщения.',
+ pen:['verbal','warn','mute'],
+ lists:[{k:'good',h:'Разрешено',i:['Аббревиатуры, например ФСИН','Смех в умеренном количестве']},
+        {k:'bad',h:'Запрещено',i:['Верхний регистр в количестве 2/3 от текста','Чрезмерное употребление CapsLock в смехе']}],
+ ev:[{t:'chat',m:[{a:'ДСХi Kabluk',h:340,tm:'0:40',x:'ХАХАХАХХАХАХА МОДЕРЫ СОРЯН ПХПХАХАХ'},{a:'Yaroslav_Addams',h:150,tm:'0:41',x:'Выдаю вам устное предупреждение. Причина: 3.3'}]}]},
+
+{s:'text',n:'3.4',t:'Запрещено злоупотребление знаками препинания и прочими символами.',
+ note:'Пример: как дела??????',
+ pen:['verbal','warn','mute'],
+ ex:'Запрещено использовать более 6 повторяющихся символов. Исключением является «Ахахахахахахаха», но если символов очень много, наказание выдавать можно: всё зависит от ситуации. Примеры: «Агаааааа», «Как ты???????», «Ахахахахахахахахахахах».',
+ ev:[{t:'chat',ch:'# общение · медленный режим включён',m:[{a:'Egor_Gans',h:100,tm:'7:48',x:'🤢🤢🤢🤢🤢🤢🤢'}]}]},
+
+{s:'text',n:'3.5',t:'Запрещено многократное упоминание пользователя.',
+ pen:['mute'],
+ ex:'Упоминание одного пользователя в количестве 3 раз за короткий промежуток времени.',
+ ev:[{t:'chat',m:[{a:'Пользователь',h:280,tm:'20:57',men:'@! [KM|42] Evgeniy Sultanov',x:'раз'},{a:'Пользователь',h:280,tm:'20:57',men:'@! [KM|42] Evgeniy Sultanov',x:'два'},{a:'Пользователь',h:280,tm:'20:57',men:'@! [KM|42] Evgeniy Sultanov',x:'три'}]}]},
+
+{s:'voice',n:'4.1',t:'Запрещено целенаправленное создание помех общению пользователей любыми доступными способами.',
+ pen:['verbal','mute'],
+ ex:'Запрещено перебивать, пытаться заткнуть кого-либо и создавать любые помехи в общении пользователя. Исключением будут являться незначительные перебивки в адекватном диалоге.'},
+
+{s:'voice',n:'4.2',t:'Запрещено использование сторонних программ для воспроизведения звуков через микрофон.',
+ pen:['verbal','mute'],
+ ex:'То есть если воспроизводится звук с любого устройства или программы в Discord, чтобы озвучить какой-то мем. Исключением в данном правиле будет шум телевизора вдали от пользователя.'},
+
+{s:'voice',n:'4.3',t:'Запрещено использование неправильно настроенного микрофона с чрезмерным усилением, фоном или шипением.',
+ pen:['verbal','mute'],
+ ex:'Нарушением будет являться слишком громкий микрофон и неполадки в микрофоне, но никак не пропажа интернета у пользователя.'},
+
+{s:'voice',n:'4.4',t:'Запрещено использование программ для изменения голоса.',
+ pen:['verbal','mute'],
+ ex:'Использование любых программ для изменения голоса, даже изменение тональности, даже если это было просто в шутку.'},
+
+{s:'acc',n:'5.1',t:'Запрещено копирование чужих профилей.',
+ pen:['verbal','warn','mute','ban'],
+ ex:'Правило подразумевает, что человек копирует профиль другого пользователя полностью.',
+ ev:[{t:'profs',p:[{n:'! Soda Kalashnikov',s:'soda_original',h:130},{n:'! Soda Kalashnikov',s:'soda_copy',h:130}]},{t:'cap',x:'Аватар, ник и оформление скопированы один в один.'}]},
+
+{s:'acc',n:'5.2',t:'Запрещено использование оскорбительных или провокационных никнеймов либо оформлений профиля.',
+ pen:['verbal','ban'],
+ ex:'Провокационный и оскорбительный никнейм подразумевает то же самое, что и пункт 2.1. То есть если нет оскорблений других пользователей и текста, который как-либо провоцирует других людей, это не будет считаться нарушением.',
+ ev:[{t:'profs',p:[{n:'© Вова СМЕРТЬ ХОХЛАМ',s:'nickname · п. 5.2',h:25}]}]},
+
+{s:'acc',n:'5.3',t:'Запрещено использовать в никнейме теги и префиксы любой должности, не имея к ним никакого отношения, а также не относящиеся к официальным должностям проекта.',
+ note:'На фракционные должности правило не распространяется.',
+ pen:['verbal','warn','ban'],
+ ex:'Разрешено использовать префиксы своего имени и ролей, которые есть в разделе «роли». Также если человек имеет роль на другом сервере, он имеет право поставить префиксы по типу [49], [X | 51] и так далее: главное, чтобы роль действительно была. В остальных случаях это нарушение. Под префиксом имеются в виду любые символы, отделяющие префикс от никнейма: [] {} <> "" |.'}
+];
+
+/* ---------- render ---------- */
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function msgHTML(m,i){
+  let inner = '';
+  if(m.men) inner += '<span class="mention">'+esc(m.men)+'</span> ';
+  if(m.x) inner += esc(m.x);
+  let extra = '';
+  if(m.file) extra = m.file.startsWith('вложение')
+    ? '<div class="tile">'+esc(m.file)+'</div>'
+    : '<div class="file">'+esc(m.file)+'</div>';
+  return '<div class="msg" style="--i:'+i+';--h:'+(m.h||250)+'">'+
+    '<div class="av">'+esc(m.a.replace(/[^A-Za-zА-Яа-я]/g,'').charAt(0).toUpperCase()||'?')+'</div>'+
+    '<div class="msg__b"><div class="msg__h"><span class="msg__a">'+esc(m.a)+'</span><span class="msg__t">сегодня, '+esc(m.tm)+'</span></div>'+
+    '<div class="msg__x">'+inner+'</div>'+extra+'</div></div>';
+}
+function evHTML(e){
+  if(e.t==='chat') return '<div class="screen">'+(e.ch?'<div class="screen__ch">'+esc(e.ch)+'</div>':'')+e.m.map(msgHTML).join('')+'</div>';
+  if(e.t==='redact') return '<div class="redact"><b>'+esc(e.h)+'</b><span>'+esc(e.x)+'</span></div>';
+  if(e.t==='chan') return '<div class="chan"><div class="chan__p">'+esc(e.p)+'</div><div class="chan__n">'+esc(e.n)+'</div></div>';
+  if(e.t==='profs') return '<div class="profs">'+e.p.map(p=>'<div class="prof" style="--h:'+p.h+'"><div class="prof__banner"></div><div class="prof__b"><div class="prof__av"></div><div class="prof__n">'+esc(p.n)+'</div><div class="prof__s">'+esc(p.s)+'</div></div></div>').join('')+'</div>';
+  if(e.t==='cap') return '<p class="evcap">'+esc(e.x)+'</p>';
+  return '';
+}
+function ruleHTML(r){
+  const id = 'p'+r.n.replace('.','-');
+  const pens = '<div class="pens">'+r.pen.map(k=>'<span class="pen" style="--pc:'+PEN[k].c+'"><i></i>'+esc(PEN[k].n)+'</span>').join('')+'</div>';
+  let dt = '';
+  if(r.ex) dt += '<h4>Разъяснение</h4><p>'+esc(r.ex)+'</p>';
+  if(r.lists) dt += '<div class="lists">'+r.lists.map(l=>'<div class="'+l.k+'"><h5>'+esc(l.h)+'</h5><ul>'+l.i.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('')+'</div>';
+  if(r.note) dt += '<p class="note"><b>Примечание:</b> '+esc(r.note)+'</p>';
+  if(r.extra) dt += '<p class="extra">'+esc(r.extra)+'</p>';
+  const ev = r.ev ? '<div class="ev"><h4>Пример из логов</h4>'+r.ev.map(evHTML).join('')+'</div>' : '';
+  return '<article class="rule" id="'+id+'" data-sec="'+r.s+'" data-find="'+esc((r.n+' '+r.t+' '+(r.ex||'')+' '+(r.note||'')+' '+(r.lists?r.lists.map(l=>l.h+' '+l.i.join(' ')).join(' '):'')+' '+r.pen.map(k=>PEN[k].n).join(' ')).toLowerCase())+'">'+
+    '<div class="rule__id"><button class="rule__idb" data-n="'+esc(r.n)+'">'+esc(r.n)+'<small>копировать</small></button></div>'+
+    '<div class="rule__body"><p class="rule__t">'+esc(r.t)+'</p>'+pens+
+    (dt||ev ? '<div class="detail"><div class="dt">'+dt+'</div>'+ev+'</div>' : '')+
+    '</div></article>';
+}
+
+document.getElementById('steps').innerHTML = STEPS.map((s,i)=>
+  '<div class="step" style="--sc:'+PEN[s[0]].c+'"><div class="step__n">'+String(i+1).padStart(2,'0')+'</div><div class="step__t">'+PEN[s[0]].n+'</div><div class="step__d">'+s[1]+'</div></div>').join('');
+
+document.getElementById('main').innerHTML = SECS.map(s=>{
+  const rs = R.filter(r=>r.s===s.id);
+  return '<section class="sec" id="'+s.id+'"><div class="sec__head"><span class="sec__n">'+s.n+'</span><h2 class="sec__t">'+s.t+'</h2><span class="sec__c">'+rs.length+' пункта</span></div>'+rs.map(ruleHTML).join('')+'</section>';
+}).join('');
+
+document.getElementById('pills').innerHTML =
+  '<button class="pill" data-f="all" aria-pressed="true">Все<sup>'+R.length+'</sup></button>'+
+  SECS.map(s=>'<button class="pill" data-f="'+s.id+'" aria-pressed="false">'+s.t.replace('Правила ','').replace(/^./,c=>c.toUpperCase())+'<sup>'+R.filter(r=>r.s===s.id).length+'</sup></button>').join('');
+
+document.getElementById('mExamples').textContent = R.filter(r=>r.ev).length;
+
+/* ---------- filtering ---------- */
+const rules = [...document.querySelectorAll('.rule')];
+const secs = [...document.querySelectorAll('.sec')];
+const empty = document.getElementById('empty');
+let filter = 'all', term = '';
+function apply(){
+  let shown = 0;
+  rules.forEach(el=>{
+    const ok = (filter==='all'||el.dataset.sec===filter) && (!term||el.dataset.find.includes(term));
+    el.style.display = ok?'':'none';
+    if(ok){shown++; el.classList.add('in');}
+  });
+  secs.forEach(s=>{
+    const vis = [...s.querySelectorAll('.rule')].some(r=>r.style.display!=='none');
+    s.style.display = vis?'':'none';
+  });
+  empty.classList.toggle('on', shown===0);
+}
+document.getElementById('pills').addEventListener('click',e=>{
+  const b = e.target.closest('.pill'); if(!b) return;
+  filter = b.dataset.f;
+  document.querySelectorAll('.pill').forEach(p=>p.setAttribute('aria-pressed', p===b));
+  apply();
+  if(filter!=='all') document.getElementById(filter).scrollIntoView({block:'start'});
+});
+const q = document.getElementById('q');
+q.addEventListener('input',()=>{term=q.value.trim().toLowerCase();apply();});
+document.addEventListener('keydown',e=>{
+  if(e.key==='/' && document.activeElement!==q){e.preventDefault();q.focus();}
+  if(e.key==='Escape' && document.activeElement===q){q.value='';term='';apply();q.blur();}
+});
+const ct = document.getElementById('compact');
+ct.addEventListener('click',()=>{
+  const on = ct.getAttribute('aria-pressed')==='true';
+  ct.setAttribute('aria-pressed', String(!on));
+  document.body.classList.toggle('compact', !on);
+  ct.textContent = !on ? 'Подробно' : 'Кратко';
+});
+
+/* ---------- copy ---------- */
+const toast = document.getElementById('toast');
+let tt;
+function say(msg){toast.textContent=msg;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1800);}
+document.addEventListener('click',e=>{
+  const b = e.target.closest('.rule__idb'); if(!b) return;
+  const r = R.find(x=>x.n===b.dataset.n);
+  const txt = 'п. '+r.n+' — '+r.t+'\nРегламент: '+r.pen.map(k=>PEN[k].n).join(' / ');
+  navigator.clipboard?.writeText(txt).then(()=>say('Пункт '+r.n+' скопирован'),()=>say('Не удалось скопировать'));
+  history.replaceState(null,'','#p'+r.n.replace('.','-'));
+});
+
+/* ---------- motion ---------- */
+const io = new IntersectionObserver(es=>{
+  es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+},{rootMargin:'-8% 0px -12% 0px'});
+rules.forEach(r=>io.observe(r));
+
+const io2 = new IntersectionObserver(es=>{
+  es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in-view'); io2.unobserve(en.target);} });
+},{threshold:.3});
+document.querySelectorAll('.msg').forEach(m=>io2.observe(m));
+
+const prog = document.getElementById('prog'), bar = document.getElementById('bar');
+const onScroll = ()=>{
+  const h = document.documentElement.scrollHeight - innerHeight;
+  prog.style.transform = 'scaleX('+(h>0?scrollY/h:0)+')';
+  bar.classList.toggle('stuck', scrollY > 40);
+};
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+</script>
+</body>
+</html>
